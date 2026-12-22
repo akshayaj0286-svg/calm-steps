@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calm Steps</title>
+<meta name="claude:search" content="Calm Steps is a gentle brain-training website with games for everyday objects, sounds, colours and shapes, memory pairs and odd one out. A person picks answers from large picture buttons, such as which one is the comb, and the computer speaks the question and the answer aloud. It works on phones, with settings for fewer choices, a slower voice, bigger text and high contrast, in a calm blue, white and coral design like an occupational therapy practice app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Colour plan (60-30-10): 60% soft white, 30% calm blue, 10% warm coral (blue's complement) for actions. Pastel tints from one analogous family mark each activity. Mistakes are never red. */
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0d1b26);--ink:light-dark(#14222d,#edf3f7);--mut:light-dark(#4a5b67,#aebdc7);--blue:light-dark(#1e5b8c,#163f5f);--blue2:light-dark(#2d74ad,#8cc4ee);--card:light-dark(#ffffff,#162c3b);--line:light-dark(#d5e0e8,#2c4557);--coral:#c9471f;--coral2:#f2784b;--sun:#f6c453;--ok:light-dark(#1f7a52,#5fd0a0);--okbg:light-dark(#e2f4ec,#143a2b);--sky:#e3effa;--peach:#fde9df;--butter:#fdf3d8;--mint:#e0f3ea;--lilac:#ece6fa}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.hc{--line:light-dark(#14222d,#ffffff);--mut:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px;scroll-padding-top:16px}html.big{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}h3{font-size:1.2rem}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:48px;padding:.5em 1.1em;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+:focus-visible{outline:4px solid var(--coral2);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#14222d;padding:10px 16px;border-radius:10px;z-index:9}.skip:focus{left:8px}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the games</a>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:14px 0 48px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:520px;height:520px;right:-160px;top:-200px;background:rgba(255,255,255,.07)}
+.hero::after{width:300px;height:300px;left:-120px;bottom:-170px;background:rgba(242,120,75,.22)}
+.hero .wrap{position:relative;z-index:1}
+.hero nav{display:flex;gap:4px 20px;align-items:center;margin-bottom:34px;overflow-x:auto;white-space:nowrap}
+.hero nav b{font-family:Lexend;font-size:1.25rem;margin-right:auto;display:flex;align-items:center;gap:8px}
+.hero nav b i{width:28px;height:28px;border-radius:50%;background:var(--sun);box-shadow:10px 0 0 -2px var(--coral2)}
+.hero nav a{color:#fff;text-decoration:none;font-weight:700;padding:10px 0}
+.hero nav a:hover{text-decoration:underline}
+@media(max-width:640px){.hero nav a{display:none}}
+.hgrid{display:grid;gap:30px;align-items:center}
+@media(min-width:920px){.hgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.hero h1{font-size:clamp(2rem,5.5vw,3.2rem)}
+.hero p{font-size:1.1rem;max-width:32em;margin:0 0 1em;opacity:.95}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.who span{background:rgba(255,255,255,.15);border-radius:99px;padding:7px 14px;font-weight:700;font-size:.95rem}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.act{border:0;border-radius:22px;padding:18px;text-align:left;display:grid;gap:6px;align-content:start;min-height:160px;color:#14222d;box-shadow:0 10px 28px rgba(5,25,45,.22);transition:transform .15s}
+.act:hover{transform:translateY(-3px)}
+.act svg{width:58px;height:58px}
+.act strong{font-family:Lexend;font-size:1.1rem;line-height:1.2}
+.act small{font-size:.92rem;color:#40525e}
+.act.feat{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;min-height:0}
+.act.feat svg{width:92px;height:92px;grid-row:span 3}
+.act.feat em{font-style:normal;font-size:.8rem;font-weight:700;background:var(--coral);color:#fff;border-radius:99px;padding:3px 10px;justify-self:start}
+@media(max-width:420px){.act{padding:14px;min-height:140px}.act svg{width:46px;height:46px}.act.feat svg{width:70px;height:70px}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <nav aria-label="Main"><b><i aria-hidden="true"></i>Calm Steps</b><a href="#play">Games</a><a href="#learn">Learn</a><a href="#home">Try at home</a><a href="#carers">For carers</a></nav>
+  <div class="hgrid">
+   <div>
+    <h1>Gentle games for thinking, memory and focus</h1>
+    <p>For autistic children and adults, and for anyone recovering from a stroke, an accident or a brain injury. Name everyday things, listen to sounds, match colours and shapes. The computer reads every question and tells you the answer whenever you want.</p>
+    <div class="who"><span>Autism spectrum</span><span>After a stroke</span><span>Brain injury</span><span>No timers</span></div>
+   </div>
+   <div class="acts" role="group" aria-label="Choose a game">
+    <button class="act feat" data-go="everyday" style="background:var(--peach)"><svg viewBox="0 0 100 100" aria-hidden="true" id="featpic"></svg><em>Start here</em><strong>Everyday things</strong><small>Comb or toothbrush? Pick the right one, learn what it is for, and remember what you saw.</small></button>
+    <button class="act" data-go="sounds" style="background:var(--sky)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25h8l11-9v32l-11-9h-8z" fill="#1e5b8c"/><path d="M38 24a11 11 0 0 1 0 16M44 18a19 19 0 0 1 0 28" stroke="#c9471f" stroke-width="4" fill="none" stroke-linecap="round"/></svg><strong>What is that sound?</strong><small>Listen, then pick the picture.</small></button>
+    <button class="act" data-go="shapes" style="background:var(--butter)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="22" r="10" fill="#d62828"/><rect x="33" y="12" width="20" height="20" rx="2" fill="#1f5fd1"/><polygon points="32,36 47,56 17,56" fill="#e0a800"/></svg><strong>Colours and shapes</strong><small>Name the colour or the shape.</small></button>
+    <button class="act" data-go="memory" style="background:var(--mint)"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="21" height="30" rx="5" fill="#2a9d8f"/><rect x="35" y="12" width="21" height="30" rx="5" fill="#1e5b8c"/><circle cx="18.5" cy="27" r="6" fill="#fff"/><circle cx="45.5" cy="27" r="6" fill="#fff"/><path d="M16 52h32" stroke="#c9471f" stroke-width="4" stroke-linecap="round"/></svg><strong>Memory pairs</strong><small>Find two cards the same.</small></button>
+    <button class="act" data-go="odd" style="background:var(--lilac)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="14" cy="24" r="8" fill="#7b2cbf"/><circle cx="32" cy="24" r="8" fill="#7b2cbf"/><circle cx="50" cy="24" r="8" fill="#7b2cbf"/><rect x="24" y="38" width="16" height="16" rx="2" fill="#c9471f"/></svg><strong>Odd one out</strong><small>Spot the one that is different.</small></button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+#play{padding:40px 0 48px}
+.sets{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-bottom:18px}
+.sets summary{min-height:52px;display:flex;align-items:center;gap:10px;padding:0 18px;font-weight:700;cursor:pointer;list-style:none}
+.sets summary::-webkit-details-marker{display:none}
+.sets summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--blue2)}
+.sets[open] summary::after{content:"–"}
+.setin{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:4px 18px 16px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+@media(max-width:480px){.modes .seg{width:100%}.modes .seg button{flex:1;padding:0 6px;font-size:.88rem;line-height:1.15}}
+.seg button{border:0;background:transparent;min-height:46px;min-width:50px;padding:0 14px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tog{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:46px}
+.tog input{width:24px;height:24px;accent-color:var(--coral)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x proximity}
+.tabs button{flex:none;scroll-snap-align:start}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.board{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:clamp(14px,3vw,32px);box-shadow:0 8px 30px rgba(5,25,45,.06)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;margin-bottom:10px}
+.top h3{margin:0}
+.score{font-weight:700;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}
+.score b{display:inline-flex;align-items:center;gap:4px;background:var(--butter);color:#7a5200;border-radius:99px;padding:4px 12px}
+.score b::before{content:"";width:14px;height:14px;background:var(--sun);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.say{min-height:2.4em;font-size:1.15rem;font-weight:700;color:var(--blue2);margin:14px 0 0;text-align:center}
+.q{display:grid;justify-items:center;gap:12px;text-align:center;margin-bottom:18px}
+.prompt{font-family:Lexend;font-size:clamp(1.3rem,4.2vw,2rem);font-weight:600;margin:0;max-width:22em}
+.bigshape{width:min(200px,50vw);height:auto}
+.playbtn{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:#fff;border:0;border-radius:99px;padding:14px 28px;font-size:1.2rem;font-weight:700;min-height:60px}
+.playbtn svg{width:32px;height:32px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:820px;margin:0 auto}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:20px;min-height:150px;display:grid;place-items:center;align-content:center;gap:8px;padding:12px;font-size:1.15rem;font-weight:700;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){transform:scale(1.03);border-color:var(--blue2)}
+.opt svg{width:76px;height:76px}
+.opt .pic{background:#f1f6fb;border-radius:16px;padding:6px;display:grid}
+.opt .pic svg{width:min(130px,30vw);height:auto}
+.opt .sw{width:62px;height:62px;border-radius:50%;border:3px solid rgba(0,0,0,.18)}
+.opt .nm{font-family:Lexend;font-weight:600}
+.opt.right{border-color:var(--ok);background:var(--okbg);animation:pop .4s}
+.opt.right::after{content:"Correct";font-size:.85rem;color:var(--ok)}
+.opt.wrong{opacity:.38}
+@keyframes pop{50%{transform:scale(1.05)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.row .btn{flex:1 1 180px;max-width:260px}
+.modes{display:flex;justify-content:center;margin-bottom:14px}
+.study{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 auto 6px;max-width:820px}
+.study div{background:var(--peach);color:#14222d;border-radius:20px;padding:12px;display:grid;justify-items:center;gap:4px;width:min(150px,42vw);font-family:Lexend;font-weight:600}
+.study svg{width:100%;height:auto}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;max-width:720px;margin:0 auto}
+.card{aspect-ratio:3/4;border-radius:16px;border:3px solid var(--line);display:grid;place-items:center;padding:8px}
+.card.back{background:var(--blue) radial-gradient(circle at 50% 50%,var(--coral2) 0 9px,transparent 10px)}
+.card.open{background:#f1f6fb}
+.card.found{background:var(--okbg);border-color:var(--ok)}
+.card svg{width:82%;height:auto}
+.note{font-size:.9rem;color:var(--mut);margin:14px 0 0;text-align:center}
+.keys{font-size:.85rem;color:var(--mut);text-align:center;margin:10px 0 0}
+@media(hover:none){.keys{display:none}}
+</style>
+<main id="play">
+ <div class="wrap">
+  <h2>Games</h2>
+  <details class="sets" id="setbox" open>
+   <summary>Settings: choices, voice and text size</summary>
+   <div class="setin" role="group" aria-label="Settings">
+    <span style="font-weight:700">Choices</span>
+    <div class="seg" id="choices"><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+    <label class="tog"><input type="checkbox" id="voice"> Read aloud</label>
+    <label class="tog"><input type="checkbox" id="slow"> Slower voice</label>
+    <label class="tog"><input type="checkbox" id="big"> Bigger text</label>
+    <label class="tog"><input type="checkbox" id="hc"> High contrast</label>
+    <label class="tog"><input type="checkbox" id="calm"> No movement</label>
+   </div>
+  </details>
+  <div class="tabs" id="tabs" role="group" aria-label="Games">
+   <button class="btn" data-act="everyday">Everyday things</button>
+   <button class="btn" data-act="sounds">Sounds</button>
+   <button class="btn" data-act="shapes">Colours and shapes</button>
+   <button class="btn" data-act="memory">Memory pairs</button>
+   <button class="btn" data-act="odd">Odd one out</button>
+  </div>
+  <div class="board">
+   <div class="top"><h3 id="gtitle">Game</h3><p class="score" id="score"></p></div>
+   <div id="stage"></div>
+   <p class="say" id="say" aria-live="polite"></p>
+   <p class="keys">Tip: press the number keys 1 to 5 to choose an answer, and N for next.</p>
+  </div>
+ </div>
+</main>
+
+<style>
+#learn{padding:52px 0;background:var(--sky);color:#14222d}
+#learn .lead{color:#40525e;max-width:40em;font-size:1.05rem}
+#learn .btn{background:#fff;color:#14222d;border-color:#c9d9e6}
+#learn .tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+@media(max-width:600px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:0;background:#fff;color:#14222d;border-radius:20px;min-height:150px;display:grid;place-items:center;align-content:center;gap:8px;padding:14px;font-weight:700;font-size:1.05rem;text-align:center;box-shadow:0 4px 14px rgba(30,91,140,.1)}
+.tile svg{width:72px;height:72px;color:#1e5b8c}
+.tile .sw{width:60px;height:60px;border-radius:50%;border:3px solid rgba(0,0,0,.15)}
+.tile small{font-weight:400;color:#4a5b67;font-size:.88rem}
+</style>
+<section id="learn">
+ <div class="wrap">
+  <h2>Learn: tap a picture to hear it</h2>
+  <p class="lead">Use the library before or after a game. Tap any picture and the computer says its name and what it does. Say it back together.</p>
+  <div class="tabs" id="ltabs" role="group" aria-label="Library"><button class="btn" data-l="objects">Everyday things</button><button class="btn" data-l="colours">Colours</button><button class="btn" data-l="shapes">Shapes</button><button class="btn" data-l="sounds">Sounds</button></div>
+  <div class="lib" id="lib"></div>
+ </div>
+</section>
+
+<style>
+#home{background:var(--blue);color:#fff;padding:52px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.steps div{background:rgba(255,255,255,.1);border-radius:20px;padding:20px;border-top:5px solid var(--coral2)}
+.steps div:nth-child(3n+2){border-top-color:var(--sun)}
+.steps div:nth-child(3n){border-top-color:#8cc4ee}
+.steps h3{color:#fff}.steps p{margin:0}
+</style>
+<section id="home">
+ <div class="wrap">
+  <h2>Try at home, away from the screen</h2>
+  <p style="max-width:40em;font-size:1.05rem;opacity:.95">Everyday activities, similar to those used in occupational therapy, that practise the same skills with real objects.</p>
+  <div class="steps" id="homesteps"></div>
+ </div>
+</section>
+
+<style>
+#carers{padding:52px 0}
+.cgrid{display:grid;gap:24px}
+@media(min-width:900px){.cgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.cgrid ol{padding-left:1.3em;margin:0}.cgrid li{margin-bottom:.7em}
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.box ul{padding-left:1.2em;margin:0}.box li{margin-bottom:.4em}
+.pal{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:6px 0 10px}
+.pal span{display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.warn{border-left:6px solid var(--coral);background:var(--card);border-radius:14px;padding:16px 20px;margin-top:22px}
+footer{border-top:2px solid var(--line);padding:22px 0;color:var(--mut);font-size:.92rem}
+</style>
+<section id="carers">
+ <div class="wrap">
+  <h2>For carers and therapists</h2>
+  <div class="cgrid">
+   <div>
+    <h3>How to use Calm Steps</h3>
+    <ol>
+     <li><b>Start with Everyday things and 2 choices.</b> Add more choices only when most answers are right.</li>
+     <li><b>Keep sessions short.</b> Five to ten minutes is plenty. After a stroke or brain injury, tiredness builds up fast.</li>
+     <li><b>Sit beside them and wait.</b> Let them answer first, and wait a little longer than feels natural.</li>
+     <li><b>Say it out loud.</b> Ask them to repeat the name: "comb", "toothbrush". This practises speech as well as recognition.</li>
+     <li><b>Use "Tell me the answer" freely.</b> Hearing the right answer is learning too.</li>
+     <li><b>Build memory slowly.</b> In Remember mode, begin with 3 things, then move to 4 and 5.</li>
+     <li><b>Stop on a success,</b> and come back tomorrow.</li>
+    </ol>
+   </div>
+   <div class="box">
+    <h3>Designed to be calm and easy</h3>
+    <div class="pal" aria-hidden="true"><span style="flex:6;background:#f8fafc;color:#14222d">60%</span><span style="flex:3;background:#1e5b8c;color:#fff">30%</span><span style="flex:1;background:#c9471f;color:#fff">10%</span></div>
+    <ul>
+     <li><b>Colour:</b> mostly soft white, calm blue for structure, and warm coral (blue's opposite on the colour wheel) only for buttons to press.</li>
+     <li>Each game has its own soft pastel, so it's easy to know where you are.</li>
+     <li>Mistakes are never shown in red. Wrong answers just fade.</li>
+     <li>Strong text contrast, a font made for easy reading, and a high-contrast option</li>
+     <li>No timers, flashing or loud buzzers. Large buttons with pictures, and it works on phones.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="warn"><b>Please note:</b> Calm Steps is a practice tool. It does not diagnose anything or replace therapy. Ask the person's occupational therapist or speech and language therapist which activities and levels suit them. If sounds or screens cause distress, stop and take a break.</p>
+ </div>
+</section>
+<footer><div class="wrap">Calm Steps · Practice games for thinking, listening, memory and concentration. The sounds and pictures are simple computer-made versions of real things.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const COLORS=[['red','#d62828'],['blue','#1f5fd1'],['yellow','#f2c200'],['green','#2a9d3f'],['orange','#f77f00'],['purple','#7b2cbf'],['pink','#ee6fa4']];
+const SHAPES=['circle','square','triangle','star','heart','diamond'];
+const FACTS={circle:'It is round and has no corners.',square:'It has four equal sides and four corners.',triangle:'It has three sides and three corners.',star:'It has five points.',heart:'It has two round bumps at the top and a point at the bottom.',diamond:'It has four sides and stands on its point.'};
+const PRAISE=['Well done!','Yes!','Great job!','You got it!','Brilliant!','That is right!'];
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+const an=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+/* ---------- everyday objects (drawn as simple pictures) ---------- */
+const range=(a,b,s)=>{const r=[];for(let x=a;x<=b;x+=s)r.push(x);return r};
+const OBJ=[
+ {id:'comb',name:'comb',group:'hair',q:'Which one do you use to tidy your hair?',say:'You use a comb to tidy your hair.',svg:'<rect x="12" y="26" width="76" height="20" rx="7" fill="#2a9d8f"/>'+range(16,82,6).map(x=>`<rect x="${x}" y="44" width="3.4" height="30" rx="1.6" fill="#2a9d8f"/>`).join('')},
+ {id:'hairbrush',name:'hairbrush',group:'hair',q:'Which one do you use to brush your hair?',say:'You use a hairbrush to brush your hair.',svg:'<path d="M58 60L86 88" stroke="#9c6644" stroke-width="13" stroke-linecap="round"/><ellipse cx="38" cy="38" rx="25" ry="31" fill="#e76f51" transform="rotate(-45 38 38)"/>'+[[30,24],[38,24],[24,32],[32,32],[40,32],[48,32],[24,40],[32,40],[40,40],[48,40],[52,48],[30,48],[38,48],[46,48],[38,56],[46,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#ffe8d6"/>`).join('')},
+ {id:'toothbrush',name:'toothbrush',group:'teeth',q:'Which one do you use to clean your teeth?',say:'You use a toothbrush to clean your teeth.',svg:'<g transform="rotate(-35 50 55)"><rect x="4" y="58" width="66" height="10" rx="5" fill="#3a86ff"/><rect x="62" y="56" width="32" height="13" rx="5" fill="#3a86ff"/>'+range(66,89,4.5).map((x,i)=>`<rect x="${x}" y="40" width="3.2" height="17" rx="1.5" fill="${i%2?'#90e0ef':'#ffffff'}" stroke="#5a9bd5" stroke-width=".8"/>`).join('')+'</g>'},
+ {id:'toothpaste',name:'toothpaste',group:'teeth',q:'Which one do you squeeze onto your toothbrush?',say:'You squeeze toothpaste onto your toothbrush.',svg:'<polygon points="14,30 70,35 70,65 14,70" fill="#ffffff" stroke="#9aa5b1" stroke-width="2"/><polygon points="14,44 70,46 70,54 14,56" fill="#2a6fdb"/><rect x="7" y="27" width="9" height="46" rx="2" fill="#cfd6dd"/><rect x="70" y="40" width="8" height="20" fill="#cfd6dd"/><rect x="78" y="37" width="15" height="26" rx="3" fill="#e63946"/>'},
+ {id:'spoon',name:'spoon',group:'eat',q:'Which one do you use to eat soup?',say:'You use a spoon to eat soup.',svg:'<ellipse cx="50" cy="28" rx="15" ry="21" fill="#a9b4c0" stroke="#7d8996" stroke-width="2"/><rect x="46" y="46" width="8" height="46" rx="4" fill="#a9b4c0" stroke="#7d8996" stroke-width="2"/>'},
+ {id:'fork',name:'fork',group:'eat',q:'Which one has prongs for picking up food?',say:'A fork has prongs for picking up food.',svg:'<rect x="46" y="44" width="8" height="48" rx="4" fill="#a9b4c0" stroke="#7d8996" stroke-width="2"/><path d="M35 10v24a15 12 0 0 0 30 0V10" fill="none" stroke="#a9b4c0" stroke-width="6" stroke-linecap="round"/><path d="M45 10v24M55 10v24" stroke="#a9b4c0" stroke-width="5" stroke-linecap="round"/>'},
+ {id:'cup',name:'cup',q:'Which one do you drink tea from?',say:'You drink tea from a cup.',svg:'<path d="M68 40c16 0 16 26-2 26" fill="none" stroke="#e07a3f" stroke-width="7"/><path d="M20 32h50l-6 52H26z" fill="#f4a261"/><path d="M34 10c-4 6 4 8 0 14M46 10c-4 6 4 8 0 14M58 10c-4 6 4 8 0 14" stroke="#9aa5b1" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ {id:'soap',name:'soap',q:'Which one do you use to wash your hands?',say:'You use soap to wash your hands.',svg:'<rect x="16" y="44" width="68" height="38" rx="16" fill="#ff8fab"/><rect x="24" y="50" width="52" height="10" rx="5" fill="#ffc2d1"/><circle cx="30" cy="30" r="8" fill="none" stroke="#5aa4dc" stroke-width="3"/><circle cx="50" cy="20" r="6" fill="none" stroke="#5aa4dc" stroke-width="3"/><circle cx="68" cy="30" r="5" fill="none" stroke="#5aa4dc" stroke-width="3"/>'},
+ {id:'key',name:'key',q:'Which one opens a locked door?',say:'A key opens a locked door.',svg:'<circle cx="28" cy="50" r="16" fill="none" stroke="#e0a800" stroke-width="9"/><rect x="42" y="45" width="48" height="10" rx="3" fill="#e0a800"/><rect x="72" y="54" width="7" height="12" fill="#e0a800"/><rect x="83" y="54" width="7" height="17" fill="#e0a800"/>'},
+ {id:'glasses',name:'glasses',q:'Which one helps you see clearly?',say:'Glasses help you see clearly.',svg:'<circle cx="29" cy="54" r="17" fill="#bde0fe" fill-opacity=".6" stroke="#2b2d42" stroke-width="6"/><circle cx="71" cy="54" r="17" fill="#bde0fe" fill-opacity=".6" stroke="#2b2d42" stroke-width="6"/><path d="M46 52q4-6 8 0M13 48L5 36M87 48l8-12" stroke="#2b2d42" stroke-width="5" fill="none" stroke-linecap="round"/>',plural:true},
+ {id:'shoe',name:'shoe',q:'Which one do you wear on your foot?',say:'You wear a shoe on your foot.',svg:'<path d="M8 72V46c0-5 4-8 9-8h11l12 14c10 6 22 7 34 9 12 2 18 6 18 13v4H8z" fill="#3a86ff"/><rect x="8" y="74" width="84" height="9" rx="3" fill="#2b2d42"/><path d="M33 47l6-4M37 52l6-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'}
+];
+const objSVG=o=>`<svg viewBox="0 0 100 100" aria-hidden="true">${o.svg}</svg>`;
+const the=o=>'the '+o.name;
+$('#featpic').innerHTML=`<g transform="translate(4 -8) scale(.55)">${OBJ[0].svg}</g><g transform="translate(40 34) scale(.6)">${OBJ[2].svg}</g>`;
+
+/* ---------- shapes ---------- */
+const starPts=(()=>{const p=[];for(let i=0;i<10;i++){const r=i%2?19:44,a=-Math.PI/2+i*Math.PI/5;p.push((50+r*Math.cos(a)).toFixed(1)+','+(54+r*Math.sin(a)).toFixed(1))}return p.join(' ')})();
+function shapeEl(s,fill,stroke){
+ const a=`fill="${fill}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round"`;
+ switch(s){
+  case'circle':return`<circle cx="50" cy="50" r="40" ${a}/>`;
+  case'square':return`<rect x="13" y="13" width="74" height="74" rx="3" ${a}/>`;
+  case'triangle':return`<polygon points="50,10 92,86 8,86" ${a}/>`;
+  case'star':return`<polygon points="${starPts}" ${a}/>`;
+  case'heart':return`<path d="M50 88C22 68 7 51 7 33 7 19 18 9 31 9c9 0 15 5 19 12 4-7 10-12 19-12 13 0 24 10 24 24 0 18-15 35-43 55z" ${a}/>`;
+  case'diamond':return`<polygon points="50,6 90,50 50,94 10,50" ${a}/>`;
+ }
+}
+const shapeSVG=(s,col,cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${col?shapeEl(s,col[1],'rgba(0,0,0,.28)'):shapeEl(s,'none','currentColor')}</svg>`;
+const ic=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SPEAKER=ic('<path d="M8 19h7l9-7v24l-9-7H8z" fill="currentColor"/><path d="M30 18a8 8 0 0 1 0 12M35 13a15 15 0 0 1 0 22"/>');
+
+/* ---------- audio: every sound is made by the computer ---------- */
+let ac,master;
+function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+function env(g,t,a,d,v,sus){const p=g.gain;p.setValueAtTime(.0001,t);p.exponentialRampToValueAtTime(v,t+a);if(sus){p.setValueAtTime(v,t+d-.06);p.linearRampToValueAtTime(.0001,t+d)}else p.exponentialRampToValueAtTime(.0001,t+a+d)}
+function tone({type='sine',f,f2,t,d,v=.4,a=.01,sus=false,dest}){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,a,d,v,sus);o.connect(g).connect(dest||master);o.start(t);o.stop(t+a+d+.05);return o}
+function noise({t,d,v=.3,a=.005,ft='bandpass',ff=1000,q=1,sus=false}){const c=ctx(),n=Math.ceil(c.sampleRate*(d+a+.05)),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=b;fl.type=ft;fl.frequency.value=ff;fl.Q.value=q;env(g,t,a,d,v,sus);s.connect(fl).connect(g).connect(master);s.start(t)}
+const now=()=>ctx().currentTime+.05;
+const bell=(t,f)=>{tone({f,t,d:1.3,v:.5});tone({f:f*2.01,t,d:.7,v:.12});tone({f:f*3,t,d:.3,v:.05})};
+const SOUNDS=[
+ {id:'doorbell',name:'doorbell',d:2,icon:ic('<path d="M14 34V22a10 10 0 0 1 20 0v12l3 4H11z"/><path d="M21 42a3 3 0 0 0 6 0M24 8v4"/>'),play(){const t=now();bell(t,659);bell(t+.65,523)}},
+ {id:'drum',name:'drum',d:1.8,icon:ic('<ellipse cx="24" cy="18" rx="15" ry="5"/><path d="M9 18v15c0 3 7 5 15 5s15-2 15-5V18M14 4l8 11M34 4l-8 11"/>'),play(){const t=now();for(let i=0;i<4;i++){const s=t+i*.42;tone({f:170,f2:45,t:s,d:.35,v:.9});noise({t:s,d:.05,v:.3,ft:'lowpass',ff:900})}}},
+ {id:'clock',name:'clock',d:3.6,icon:ic('<circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/>'),play(){const t=now();for(let i=0;i<8;i++)noise({t:t+i*.45,d:.03,v:1.6,ft:'bandpass',ff:i%2?2100:3200,q:6})}},
+ {id:'phone',name:'phone',d:2.8,icon:ic('<rect x="16" y="7" width="16" height="34" rx="3"/><path d="M22 35h4M9 18a10 10 0 0 0 0 12M39 18a10 10 0 0 1 0 12"/>'),play(){const c=ctx(),t=now();[0,.6,1.8,2.4].forEach(s=>{const tr=c.createGain(),l=c.createOscillator(),lg=c.createGain();tr.gain.value=.5;l.type='square';l.frequency.value=20;lg.gain.value=.5;l.connect(lg).connect(tr.gain);tr.connect(master);l.start(t+s);l.stop(t+s+.45);tone({f:400,t:t+s,d:.4,v:.25,sus:true,dest:tr});tone({f:450,t:t+s,d:.4,v:.25,sus:true,dest:tr})})}},
+ {id:'car',name:'car horn',d:1.2,icon:ic('<path d="M5 32v-7l6-9h22l8 9h2v7z"/><circle cx="14" cy="33" r="4" fill="currentColor"/><circle cx="34" cy="33" r="4" fill="currentColor"/>'),play(){const c=ctx(),t=now(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;lp.connect(master);[0,.45].forEach(s=>{tone({type:'sawtooth',f:370,t:t+s,d:.35,v:.2,sus:true,dest:lp});tone({type:'sawtooth',f:466,t:t+s,d:.35,v:.16,sus:true,dest:lp})})}},
+ {id:'bird',name:'bird',d:2,icon:ic('<path d="M8 28c0-8 7-14 16-14 5 0 9 3 10 7l7 2-7 2c-1 8-8 13-16 13-4 0-7-1-10-3z"/><path d="M18 27c5 0 9-2 11-6"/><circle cx="32" cy="20" r="1.5" fill="currentColor"/>'),play(){const t=now();[0,.16,.32,.9,1.06,1.22].forEach(s=>tone({f:2500,f2:4300,t:t+s,d:.09,v:.28}))}},
+ {id:'siren',name:'siren',d:2.5,icon:ic('<path d="M14 31a10 10 0 0 1 20 0z" fill="currentColor"/><rect x="10" y="31" width="28" height="6" rx="2"/><path d="M24 6v6M10 12l4 5M38 12l-4 5"/>'),play(){const c=ctx(),t=now(),o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(650,t);[[1100,.6],[650,1.2],[1100,1.8],[650,2.4]].forEach(([f,s])=>o.frequency.linearRampToValueAtTime(f,t+s));env(g,t,.08,2.4,.3,true);o.connect(g).connect(master);o.start(t);o.stop(t+2.5)}},
+ {id:'rain',name:'rain',d:3,icon:ic('<path d="M14 28h22a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-3 16z"/><path d="M16 34l-2 6M25 34l-2 6M34 34l-2 6"/>'),play(){const t=now();noise({t,d:2.8,v:.35,a:.4,ft:'highpass',ff:1400,q:.7,sus:true});for(let i=0;i<35;i++)noise({t:t+Math.random()*2.6,d:.02,v:.5,ft:'bandpass',ff:3000+Math.random()*3000,q:3})}}
+];
+
+/* ---------- state ---------- */
+const S={set:{choices:2,voice:true,slow:false,big:false,hc:false,calm:false},act:'everyday',score:{stars:0,first:0},mode:'mix',emode:'name',learn:'objects'};
+const save=()=>{try{localStorage.setItem('calmsteps-v1',JSON.stringify({set:S.set,mode:S.mode,emode:S.emode}))}catch(e){}};
+function speak(t){$('#say').textContent=t;if(!S.set.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=S.set.slow?.72:.95;u.lang='en-GB';speechSynthesis.speak(u)}catch(e){}}
+function score(){$('#score').innerHTML=`<b>${S.score.stars} stars</b><span>${S.score.first} right first time</span><button class="btn" id="reset" style="min-height:44px;padding:.3em .9em">Start again</button>`}
+
+/* ---------- picture-choice games ---------- */
+let G={};
+function roundEveryday(){
+ const n=S.set.choices,pool=OBJ.filter(o=>o.id!==G.last),t=rnd(pool);G.last=t.id;
+ let others;
+ if(S.emode==='use')others=shuffle(OBJ.filter(o=>o!==t&&(!t.group||o.group!==t.group)));
+ else{const sib=OBJ.filter(o=>o!==t&&t.group&&o.group===t.group),rest=shuffle(OBJ.filter(o=>o!==t&&!sib.includes(o)));others=Math.random()<.6?[...sib,...rest]:shuffle([...sib,...rest])}
+ const opts=shuffle([t,...others.slice(0,n-1)]);
+ const prompt=S.emode==='use'?t.q:`Which one is ${the(t)}?`;
+ return{pre:modeSeg('emodes',[['name','Name it'],['use','What is it for?'],['remember','Remember']],S.emode),prompt,visual:'',hideNames:true,
+  options:opts.map(o=>({id:o.id,label:cap(o.name),html:`<span class="pic">${objSVG(o)}</span>`})),answer:t.id,
+  right:`It is ${the(t)}. ${t.say}`,wrong:'Good try. Look at each picture again.',tell:`This is ${the(t)}. ${t.say}`,sayFirst:prompt};
+}
+function roundSounds(){
+ const target=rnd(SOUNDS.filter(s=>s.id!==G.last));G.last=target.id;
+ const opts=shuffle([target,...shuffle(SOUNDS.filter(s=>s!==target)).slice(0,S.set.choices-1)]);
+ return{prompt:'Listen. What is this sound?',visual:`<button class="playbtn" id="playsnd">${SPEAKER} Play the sound</button>`,
+  options:opts.map(s=>({id:s.id,label:cap(s.name),html:s.icon+`<span class="nm">${cap(s.name)}</span>`})),answer:target.id,
+  right:`It is ${an(target.name)}.`,wrong:'Good try. Press play and listen again.',tell:`The answer is ${an(target.name)}. Listen.`,replay:()=>target.play(),auto:true,
+  note:'The sounds are made by the computer, so they are simple versions of real sounds.'};
+}
+function roundShapes(){
+ const q=S.mode==='mix'?rnd(['colour','shape']):S.mode,c=rnd(COLORS),s=rnd(SHAPES),both=`${c[0]} ${s}`;
+ let options,answer;
+ if(q==='colour'){options=shuffle([c,...shuffle(COLORS.filter(x=>x!==c)).slice(0,S.set.choices-1)]).map(x=>({id:x[0],label:cap(x[0]),html:`<span class="sw" style="background:${x[1]}"></span><span class="nm">${cap(x[0])}</span>`}));answer=c[0]}
+ else{options=shuffle([s,...shuffle(SHAPES.filter(x=>x!==s)).slice(0,S.set.choices-1)]).map(x=>({id:x,label:cap(x),html:shapeSVG(x)+`<span class="nm">${cap(x)}</span>`}));answer=s}
+ const prompt=q==='colour'?'What colour is this shape?':'What shape is this?';
+ return{pre:modeSeg('modes',[['colour','Colour'],['shape','Shape'],['mix','Both']],S.mode),prompt,visual:shapeSVG(s,c,'bigshape'),options,answer,
+  right:`It is ${an(both)}.`,wrong:q==='colour'?'Good try. Look at the colour again.':'Good try. Count the sides and corners again.',tell:`This is ${an(both)}. ${q==='shape'?FACTS[s]:''}`,sayFirst:prompt};
+}
+function roundOdd(){
+ const n=S.set.choices+1,c=rnd(COLORS),s=rnd(SHAPES),dim=rnd(['colour','shape']);
+ const oc=dim==='colour'?rnd(COLORS.filter(x=>x!==c)):c,os=dim==='shape'?rnd(SHAPES.filter(x=>x!==s)):s;
+ const items=shuffle([...Array(n-1).fill([c,s]),[oc,os]].map((x,i)=>({x,odd:i===n-1})));
+ const why=`The ${oc[0]} ${os} is different. The others are ${c[0]} ${s}s.`;
+ return{prompt:'Which one is different?',visual:'',options:items.map((it,i)=>({id:String(i),label:`${it.x[0][0]} ${it.x[1]}`,html:shapeSVG(it.x[1],it.x[0])})),answer:String(items.findIndex(i=>i.odd)),
+  right:why,wrong:`Good try. Look at the ${dim==='colour'?'colours':'shapes'} carefully.`,tell:why,sayFirst:'Which one is different?'};
+}
+const modeSeg=(id,opts,cur)=>`<div class="modes"><div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-${id}="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div></div>`;
+const ROUNDS={everyday:roundEveryday,sounds:roundSounds,shapes:roundShapes,odd:roundOdd};
+
+function render(r,talk){
+ G.r=r;G.firstTry=true;G.done=false;
+ $('#stage').innerHTML=`${r.pre||''}<div class="q"><p class="prompt">${r.prompt}</p>${r.visual}</div>
+ <div class="opts">${r.options.map((o,i)=>`<button class="opt" data-id="${o.id}" data-name="${r.hideNames?o.label:''}" aria-label="${r.hideNames?'Picture '+(i+1):o.label}">${o.html}</button>`).join('')}</div>
+ <div class="row"><button class="btn" id="tell">Tell me the answer</button><button class="btn primary" id="next">Next</button></div>${r.note?`<p class="note">${r.note}</p>`:''}`;
+ $('#say').textContent='';
+ if(!talk)return;
+ if(r.auto)setTimeout(()=>{speak(r.prompt);setTimeout(r.replay,1300)},150);else if(r.sayFirst)speak(r.sayFirst);
+}
+function newRound(talk){
+ if(S.act==='everyday'&&S.emode==='remember')return study(talk);
+ render(ROUNDS[S.act](),talk);
+}
+function reveal(){document.querySelectorAll('.opt[data-name]').forEach(b=>{if(b.dataset.name&&!b.querySelector('.nm')){b.insertAdjacentHTML('beforeend',`<span class="nm">${b.dataset.name}</span>`);b.setAttribute('aria-label',b.dataset.name)}})}
+function pickOpt(btn){
+ if(G.done||btn.disabled)return;const r=G.r;
+ if(btn.dataset.id===r.answer){G.done=true;S.score.stars++;if(G.firstTry)S.score.first++;btn.classList.add('right');reveal();speak(rnd(PRAISE)+' '+r.right);score();$('#next').focus()}
+ else{G.firstTry=false;btn.classList.add('wrong');btn.disabled=true;speak(r.wrong)}
+}
+function tellMe(){const r=G.r;if(!r)return;G.done=true;const b=$(`.opt[data-id="${r.answer}"]`);if(b)b.classList.add('right');reveal();speak(r.tell);if(r.replay)setTimeout(r.replay,2200)}
+
+/* ---------- remember mode: look, then recall ---------- */
+let R={};
+function study(talk){
+ const k=S.set.choices+1,items=shuffle(OBJ).slice(0,k);R={items};G.r=null;
+ $('#stage').innerHTML=`${modeSeg('emodes',[['name','Name it'],['use','What is it for?'],['remember','Remember']],S.emode)}
+ <div class="q"><p class="prompt">Look carefully. Say each name and try to remember them.</p></div>
+ <div class="study">${items.map(o=>`<div>${objSVG(o)}${cap(o.name)}</div>`).join('')}</div>
+ <div class="row"><button class="btn primary" id="ready">I have remembered them</button></div>`;
+ $('#say').textContent='';
+ if(talk)speak(`Look carefully. Here are ${k} things: ${list(items.map(o=>an(o.name).replace('a glasses','glasses')))}.`);
+}
+function recall(){
+ const t=rnd(R.items),unseen=shuffle(OBJ.filter(o=>!R.items.includes(o))).slice(0,S.set.choices-1);
+ const names=list(R.items.map(o=>o.name));
+ render({pre:modeSeg('emodes',[['name','Name it'],['use','What is it for?'],['remember','Remember']],S.emode),prompt:'Which one did you see?',visual:'',hideNames:true,
+  options:shuffle([t,...unseen]).map(o=>({id:o.id,label:cap(o.name),html:`<span class="pic">${objSVG(o)}</span>`})),answer:t.id,
+  right:`You saw ${the(t)}. Great remembering!`,wrong:'Good try. That one was not there. Think back.',tell:`You saw ${the(t)}. The things were ${names}.`,sayFirst:'Which one did you see?'},true);
+}
+
+/* ---------- memory pairs ---------- */
+let M={};
+function newMemory(talk){
+ const pairs={2:3,3:4,4:6}[S.set.choices];
+ const usePics=Math.random()<.5,picks=usePics?shuffle(OBJ).slice(0,pairs).map(o=>({k:o.id,name:o.name,pic:objSVG(o)})):shuffle(COLORS).slice(0,pairs).map(c=>{const s=rnd(SHAPES);return{k:c[0]+s,name:`${c[0]} ${s}`,pic:shapeSVG(s,c)}});
+ M={cards:shuffle([...picks,...picks]),open:[],found:new Set(),turns:0,lock:false};
+ $('#stage').innerHTML=`<div class="q"><p class="prompt">Turn over two cards. Can you find two the same?</p></div><div class="mem" id="mem"></div><div class="row"><button class="btn primary" id="newmem">New cards</button></div>`;
+ drawMem();if(talk)speak('Turn over two cards. Can you find two the same?');
+}
+function drawMem(){
+ $('#mem').innerHTML=M.cards.map((c,i)=>{const f=M.found.has(i),o=M.open.includes(i);return`<button class="card ${f?'found':o?'open':'back'}" data-i="${i}" aria-label="${f||o?c.name:'Card '+(i+1)+', face down'}">${f||o?c.pic:''}</button>`}).join('');
+}
+function flip(i){
+ if(M.lock||M.found.has(i)||M.open.includes(i))return;
+ M.open.push(i);const c=M.cards[i];drawMem();
+ if(M.open.length<2){speak(cap(c.name));return}
+ M.turns++;const[a,b]=M.open;
+ if(M.cards[a].k===M.cards[b].k){
+  M.found.add(a);M.found.add(b);M.open=[];drawMem();
+  if(M.found.size===M.cards.length){S.score.stars++;score();speak(`Wonderful! You found all the pairs in ${M.turns} turns.`)}
+  else speak(`A match! Two the same: ${c.name}.`);
+ }else{speak(`${cap(c.name)}. Not the same. Try to remember where they are.`);M.lock=true;setTimeout(()=>{M.open=[];M.lock=false;drawMem()},1700)}
+}
+
+/* ---------- switching games ---------- */
+const TITLES={everyday:'Everyday things',sounds:'What is that sound?',shapes:'Colours and shapes',memory:'Memory pairs',odd:'Odd one out'};
+function setAct(a,talk){
+ S.act=a;$('#gtitle').textContent=TITLES[a];
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.act===a));
+ a==='memory'?newMemory(talk):newRound(talk);
+}
+
+/* ---------- learn library ---------- */
+function drawLearn(){
+ document.querySelectorAll('#ltabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.learn));
+ const L={objects:OBJ.map(o=>`<button class="tile" data-obj="${o.id}">${objSVG(o)}${cap(o.name)}<small>${o.say}</small></button>`),
+  colours:COLORS.map(c=>`<button class="tile" data-say="${c[0]}"><span class="sw" style="background:${c[1]}"></span>${cap(c[0])}</button>`),
+  shapes:SHAPES.map(s=>`<button class="tile" data-say="${s}">${shapeSVG(s)}${cap(s)}<small>${FACTS[s]}</small></button>`),
+  sounds:SOUNDS.map(s=>`<button class="tile" data-snd="${s.id}">${s.icon}${cap(s.name)}</button>`)};
+ $('#lib').innerHTML=L[S.learn].join('');
+}
+const HOME=[
+ ['Bathroom names','Point to the comb, toothbrush, toothpaste and soap. Say each name, then say what you use it for.'],
+ ['Colour hunt','Pick a colour. Find three things of that colour in the room and say their names out loud.'],
+ ['Sound detective','Close your eyes for one minute. Name every sound you can hear: a clock, a car, a bird.'],
+ ['Tray memory','Put three everyday things on a tray. Look, cover them with a towel, then name what was there.'],
+ ['Sort and say','Sort spoons, forks and cups, or buttons by colour, and name each group.'],
+ ['Clap it back','A carer claps a short pattern of two or three claps. Listen, then clap the same pattern back.']
+];
+$('#homesteps').innerHTML=HOME.map(h=>`<div><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
+
+/* ---------- settings ---------- */
+function applySet(){
+ document.querySelectorAll('#choices button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.set.choices));
+ ['voice','slow','big','hc','calm'].forEach(k=>$('#'+k).checked=S.set[k]);
+ const h=document.documentElement;h.classList.toggle('big',S.set.big);h.classList.toggle('hc',S.set.hc);h.classList.toggle('calm',S.set.calm);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go){setAct(d.go,true);$('#play').scrollIntoView({behavior:S.set.calm?'auto':'smooth'})}
+ else if(d.act)setAct(d.act,true);
+ else if(t.classList.contains('opt'))pickOpt(t);
+ else if(t.id==='tell')tellMe();
+ else if(t.id==='next')S.act==='everyday'&&S.emode==='remember'?study(true):newRound(true);
+ else if(t.id==='ready')recall();
+ else if(t.id==='playsnd')G.r.replay();
+ else if(d.modes){S.mode=d.modes;save();newRound(true)}
+ else if(d.emodes){S.emode=d.emodes;save();newRound(true)}
+ else if(d.i!==undefined&&t.classList.contains('card'))flip(+d.i);
+ else if(t.id==='newmem')newMemory(true);
+ else if(t.id==='reset'){S.score={stars:0,first:0};score();speak('Let us start again.')}
+ else if(d.n){S.set.choices=+d.n;save();applySet();setAct(S.act,true)}
+ else if(d.l){S.learn=d.l;drawLearn()}
+ else if(d.obj){const o=OBJ.find(x=>x.id===d.obj);speak(`${cap(o.plural?o.name:an(o.name))}. ${o.say}`)}
+ else if(d.say){const w=d.say;speak(SHAPES.includes(w)?`${cap(an(w))}. ${FACTS[w]}`:cap(w))}
+ else if(d.snd){const s=SOUNDS.find(x=>x.id===d.snd);s.play();setTimeout(()=>speak(cap(an(s.name))),s.d*1000+200)}
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
+ const opts=[...document.querySelectorAll('#stage .opt')];
+ if(/^[1-5]$/.test(e.key)&&opts[e.key-1]){opts[e.key-1].click();opts[e.key-1].focus()}
+ else if(e.key.toLowerCase()==='n'){const b=$('#next')||$('#ready')||$('#newmem');if(b)b.click()}
+});
+['voice','slow','big','hc','calm'].forEach(k=>$('#'+k).addEventListener('change',e=>{S.set[k]=e.target.checked;if(k==='voice'&&!S.set.voice)try{speechSynthesis.cancel()}catch(_){}save();applySet()}));
+
+/* ---------- start ---------- */
+function start(d){
+ try{const s=JSON.parse(localStorage.getItem('calmsteps-v1')||'null');if(s){Object.assign(S.set,s.set||{});if(s.mode)S.mode=s.mode;if(s.emode)S.emode=s.emode}}catch(e){}
+ if(d&&d.set){Object.assign(S.set,d.set);S.act=d.act||S.act;S.mode=d.mode||S.mode;S.emode=d.emode||S.emode;S.learn=d.learn||S.learn;if(d.score)S.score=d.score}
+ if(innerWidth<700)$('#setbox').open=false;
+ applySet();score();drawLearn();setAct(S.act,false);
+}
+window.claude?.hot?.snapshot(()=>({set:S.set,act:S.act,mode:S.mode,emode:S.emode,learn:S.learn,score:S.score}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
