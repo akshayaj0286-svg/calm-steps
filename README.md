@@ -31,4 +31,3 @@ Open `index.html` in any modern browser. There is nothing to install. The sounds
 
 Calm Steps is a practice tool. It does not diagnose anything or replace therapy.
 
-This project was built with the help of an AI assistant (Claude by Anthropic).
